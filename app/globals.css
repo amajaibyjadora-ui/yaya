@@ -1,0 +1,142 @@
+/* Base + animations — ported 1:1 from the candy-land design handoff. */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffeaf6;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Candy-land palette — scoped to the invitation root. */
+.cl-root {
+  --sky1: #ffeaf6;
+  --sky2: #f6e6ff;
+  --sky3: #e9f6ff;
+  --pink: #ff6fb6;
+  --pink-deep: #e64c9a;
+  --rose: #ff9ece;
+  --blush: #ffd9ec;
+  --lilac: #c7a5ff;
+  --lilac-deep: #9b6bf0;
+  --mint: #93e6ce;
+  --gold: #ffd277;
+  --gold-deep: #f0a93e;
+  --cream: #fff8fc;
+  --berry: #6e2149;
+  --berry2: #9a3a70;
+  --pink-line: #ffc3e0;
+
+  font-family: "Mulish", system-ui, sans-serif;
+  color: var(--berry);
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background: radial-gradient(
+      1100px 520px at 50% -8%,
+      #ffc7e6 0%,
+      rgba(255, 199, 230, 0) 62%
+    ),
+    linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 48%, var(--sky3) 100%);
+}
+
+@keyframes cl-rise {
+  0% {
+    transform: translateY(10vh) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  90% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-115vh) rotate(38deg);
+    opacity: 0;
+  }
+}
+@keyframes cl-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+@keyframes cl-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes cl-drift {
+  0% {
+    transform: translateX(-18vw);
+  }
+  100% {
+    transform: translateX(118vw);
+  }
+}
+@keyframes cl-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+@keyframes cl-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes cl-sway {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes cl-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 8px 16px rgba(230, 76, 154, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 6px 26px rgba(255, 206, 107, 0.75));
+  }
+}
+
+/* Respect reduced-motion: freeze every animation. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Placeholder helper for the RSVP inputs (design uses berry text). */
+input::placeholder,
+textarea::placeholder {
+  color: #b98bad;
+  opacity: 1;
+}
